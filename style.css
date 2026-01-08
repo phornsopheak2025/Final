@@ -1,0 +1,261 @@
+
+        :root {
+            --primary-color: #ff014f;
+            --bg-color: #ecf0f3;
+            --shadow: 10px 10px 19px #d1d9e6, -10px -10px 19px #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: #3c3e41;
+            position: relative; /* សំខាន់សម្រាប់ ScrollSpy */
+        }
+
+        /* --- Navbar & ScrollSpy Style --- */
+        .navbar {
+            background-color: var(--bg-color);
+            box-shadow: var(--shadow);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            font-size: 14px;
+            color: #3c3e41 !important;
+            margin: 0 10px;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        /* បង្កើតឆ្នូតពីក្រោមនៅពេល Active (Scroll ដល់) */
+        .nav-link.active {
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: 0.3s;
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* --- Section Styles --- */
+        section { padding: 100px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .section-subtitle { color: var(--primary-color); letter-spacing: 2px; text-transform: uppercase; display: block; margin-bottom: 10px; }
+        .section-title { font-size: 50px; font-weight: 700; margin-bottom: 50px; }
+
+        /* --- Tech Cards --- */
+        .tech-card {
+            background: var(--bg-color);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            height: 100%;
+            transition: 0.4s;
+        }
+        .tech-card:hover {
+            background: linear-gradient(145deg, #ff014f, #d11414);
+            transform: translateY(-10px);
+        }
+        .tech-card i { font-size: 40px; color: var(--primary-color); margin-bottom: 25px; transition: 0.4s; }
+        .tech-card:hover i, .tech-card:hover h3, .tech-card:hover p { color: #fff !important; }
+
+        .btn-custom {
+            background: var(--bg-color);
+            box-shadow: var(--shadow);
+            border-radius: 6px;
+            color: var(--primary-color);
+            font-weight: 600;
+            padding: 12px 25px;
+            border: none;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .btn-custom:hover { background: var(--primary-color); color: #fff; }
+
+        @media (max-width: 991px) {
+            .section-title { font-size: 35px; }
+            .navbar-collapse { background: var(--bg-color); padding: 20px; border-radius: 10px; margin-top: 15px; box-shadow: var(--shadow); }
+        }
+
+        .social-box {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-color);
+            box-shadow: var(--shadow);
+            border-radius: 10px;
+            color: #3c3e41;
+            text-decoration: none;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .social-box:hover {
+            background: var(--primary-color);
+            color: white !important;
+            transform: translateY(-5px);
+            box-shadow: 5px 5px 15px rgba(255, 1, 79, 0.3);
+        }
+
+        /* Hover Link Color */
+        .hover-red {
+            transition: 0.3s;
+        }
+        .hover-red:hover {
+            color: var(--primary-color) !important;
+            padding-left: 5px;
+        }
+
+        /* Footer Responsive Padding */
+        @media (max-width: 768px) {
+            #contact { text-align: center; }
+            .social-box { margin: 0 auto; }
+        }
+
+        /* --- Portfolio Section Styles --- */
+        .portfolio-card {
+            background: var(--bg-color);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+        }
+
+        /* Media Frame (គែមជុំវិញរូប/វីដេអូ) */
+        .media-frame {
+            padding: 10px;
+            background: var(--bg-color);
+            box-shadow: var(--inner-shadow); /* ស្រមោលចូលក្នុង */
+            border-radius: 20px;
+        }
+
+        .media-frame img, .media-frame video {
+            border-radius: 15px;
+        }
+
+        /* Zoom Effect on Image Hover */
+        .zoom-effect {
+            transition: transform 0.5s ease;
+        }
+        .portfolio-card:hover .zoom-effect {
+            transform: scale(1.08);
+        }
+
+        /* Video Styling */
+        .video-wrapper {
+            position: relative;
+            background: #000;
+        }
+        .video-wrapper video {
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+        .portfolio-card:hover .video-wrapper video {
+            opacity: 1;
+        }
+        
+        /* Neumorphism Buttons (ប៊ូតុងចុចចូលក្នុង) */
+        .btn-neu {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 24px;
+            background: var(--bg-color);
+            box-shadow: var(--shadow);
+            border-radius: 12px;
+            color: #3c3e41;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-neu:hover {
+            color: var(--primary-color);
+            box-shadow: var(--inner-shadow); /* Effect ចុចចូលក្នុងពេល Hover */
+            transform: translateY(2px);
+        }
+
+        .letter-spacing-1 { letter-spacing: 1px; }
+
+
+        .portfolio-card {
+            background: var(--bg-color);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+        }
+        .media-frame {
+            padding: 12px;
+            background: var(--bg-color);
+            box-shadow: inset 5px 5px 10px #d1d9e6, inset -5px -5px 10px #ffffff;
+            border-radius: 20px;
+        }
+        .zoom-effect { transition: 0.5s; }
+        .portfolio-card:hover .zoom-effect { transform: scale(1.05); }
+        
+        .btn-neu {
+            padding: 10px 20px;
+            background: var(--bg-color);
+            box-shadow: var(--shadow);
+            border-radius: 10px;
+            color: #3c3e41;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-neu:hover {
+            box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
+            color: var(--primary-color);
+        }
+        .video-container video {
+            display: block;
+            outline: none;
+            border: 2px solid rgba(255,1,79, 0.1);
+        }
+
+        .portfolio-card {
+            background: var(--bg-color);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+        }
+        .media-frame {
+            padding: 12px;
+            background: var(--bg-color);
+            box-shadow: inset 5px 5px 10px #d1d9e6, inset -5px -5px 10px #ffffff;
+            border-radius: 20px;
+        }
+        .zoom-effect { transition: 0.5s; }
+        .portfolio-card:hover .zoom-effect { transform: scale(1.05); }
+        
+        .btn-neu {
+            padding: 10px 20px;
+            background: var(--bg-color);
+            box-shadow: var(--shadow);
+            border-radius: 10px;
+            color: #3c3e41;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-neu:hover {
+            box-shadow: inset 3px 3px 6px #d1d9e6, inset -3px -3px 6px #ffffff;
+            color: var(--primary-color);
+        }
+        /* សម្រាប់វីដេអូ */
+        .shadow-inner { box-shadow: inset 5px 5px 10px rgba(0,0,0,0.1), inset -5px -5px 10px rgba(255,255,255,0.5); }
